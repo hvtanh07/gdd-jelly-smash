@@ -1902,8 +1902,10 @@ function view(l){
     ent(t('How it plays','Cách chơi'),ul([
       t(`The player swaps two neighboring jelly cubes on the board to make a line of 3 or more of one color (swap match-3).`,
         `Người chơi đổi chỗ 2 khối thạch cạnh nhau trên bàn để tạo hàng từ 3 khối cùng màu trở lên (swap match-3).`),
-      t(`Each match spawns one cannon of that color into a free slot in the cannon row. Ammo = 2n − 3, n = cubes matched.`,
-        `Mỗi lần match sinh 1 pháo cùng màu vào một slot trống trong hàng slot pháo. Số đạn = 2n − 3, n = số khối vừa match.`),
+      t(`A match of 3 spawns one cannon of that color into a free slot in the cannon row, with 3 ammo.`,
+        `Match 3 sinh 1 pháo cùng màu vào một slot trống trong hàng slot pháo, có 3 đạn.`),
+      t(`Bigger shapes make special effects: a straight 4 throws Piercing Bombs, a T/L shape throws a Blast Bomb, a straight 5 makes a Rainbow Cannon (1.2).`,
+        `Hình lớn hơn tạo hiệu ứng đặc biệt: thẳng 4 ném Bom xuyên, chữ T/L ném Bom nổ, thẳng 5 tạo Pháo cầu vồng (mục 1.2).`),
       t(`Cannons fire on their own at the front ants of their color. 1 shot defeats a normal ant. A cannon disappears when its ammo runs out. The ant grid above marches down: clear it before it reaches the red line.`,
         `Pháo tự bắn vào kiến cùng màu ở đầu hàng. 1 phát diệt 1 con kiến thường. Hết đạn thì pháo biến mất. Lưới kiến phía trên bò dần xuống: diệt hết trước khi chạm vạch đỏ.`)
     ]))+
@@ -1932,20 +1934,52 @@ function view(l){
     ent(nm('Matching','Ghép nhóm'),ul([
       t(`A match is 3 or more cubes of one color in a row or column.`,`Match là từ 3 khối cùng màu trên 1 hàng hoặc 1 cột.`),
       t(`Touching lines of one color (T, L) are one group. n = cubes in the group.`,`Các hàng cùng màu chạm nhau (T, L) là 1 nhóm. n = số khối trong nhóm.`),
-      t(`Cascades match on their own. Each group is one match.`,`Combo dây chuyền tự match. Mỗi nhóm tính 1 match.`)
+      t(`Two lines of one color that touch side by side (for example 2×3) are also one group. ${inf}`,`2 hàng cùng màu nằm sát nhau (ví dụ khối 2×3) cũng là 1 nhóm. ${inf}`),
+      t(`Cascades match on their own. Each group is one match.`,`Combo dây chuyền tự match. Mỗi nhóm tính 1 match.`),
+      t(`<b>Combo:</b> the swap is step 1 of the chain, each cascade is the next step. Every cannon made at step k gets +(k − 1) ammo. Thrown bombs get no combo bonus.`,`<b>Combo:</b> lượt swap là bước 1 của chuỗi, mỗi lần cascade là bước tiếp theo. Mọi pháo sinh ra ở bước k được thêm (k − 1) đạn. Bom ném không được cộng combo.`)
     ]))+
     ent(t('Refill','Refill'),
       params([
         [t('Amount','Số lượng'),t(`1 new cube per cleared cell, dropped in from the top.`,`Mỗi ô vừa xóa có 1 khối mới, rơi từ trên xuống.`)],
         [t('Blocked cells','Ô bị chặn'),t(`A Chocolate Layer, a Jelly Bottle tray or a hole in the board (a missing cell with cells above it) blocks the column. No new cube falls through it. The empty cells under it fill from the side: a cube slides in diagonally from the upper-left or upper-right cell, then that column falls and refills. Repeats until nothing can move.`,`Lớp chocolate, khay Jelly Bottle hoặc lỗ trên bàn (ô trống có ô phía trên) chặn cột. Không khối mới nào rơi xuyên qua. Ô trống bên dưới được lấp từ bên cạnh: 1 khối trượt chéo vào từ ô trên-trái hoặc trên-phải, rồi cột đó rơi xuống và refill. Lặp lại tới khi không còn khối nào di chuyển được.`)],
-        [t('Colors','Màu'),t(`Weighted random: part by the bottom-row colors of the ant grid, part even. At least 4 colors on the board. Demo: 40% / 60%.`,`Random có trọng số: một phần theo màu hàng dưới cùng của lưới kiến, phần còn lại chia đều. Bàn luôn có ít nhất 4 màu. Demo: 40% / 60%.`)],
+        [t('Colors','Màu'),t(`Weighted random: part by the bottom-row colors of the ant grid, part even. At least 4 colors on the board. The bottom-row share is set per level (<code>RefillFrontShare</code>, levels 1–15: 0.3–0.7).`,`Random có trọng số: một phần theo màu hàng dưới cùng của lưới kiến, phần còn lại chia đều. Bàn luôn có ít nhất 4 màu. Tỉ lệ theo hàng dưới cùng đặt theo màn (<code>RefillFrontShare</code>, màn 1–15: 0.3–0.7).`)],
         [t('Help','Hỗ trợ'),t(`After each match, the game reads the bottom-row colors. New cubes are colored so each of those colors gets a swap that makes a line of 3. Never a free match.`,`Sau mỗi match, game đọc các màu ở hàng dưới cùng. Khối mới được tô màu để mỗi màu đó có 1 nước swap ra hàng 3. Không tự tạo match.`)],
         [t('Fallback','Dự phòng'),t(`At least one of those colors always has such a swap. If new cubes can't give it, a few board cubes change color with a glow.`,`Luôn có ít nhất 1 màu như vậy có nước swap. Nếu khối mới không đủ, vài khối trên bàn đổi màu và lóe sáng.`)]
       ]),'',demo('refill'))+
-    ent(t('Ammo','Số đạn'),
-      `<p>${t(`<code>ammo = 2n − 3</code>. Bigger groups give more ammo per cube.`,`<code>đạn = 2n − 3</code>. Nhóm càng lớn, đạn mỗi khối càng nhiều.`)}</p>`+
-      table('',[t('Group (n)','Nhóm (n)'),'3','4','5','6','7','8','9','10'],[[t('Ammo','Đạn'),'3','5','7','9','11','13','15','17']])+
-      `<p>${t(`Praise: 5 Great, 6–7 Amazing, 8–9 Extreme, 10+ Epic. Groups of 3–4 show only the ammo.`,`Lời khen: 5 Great, 6–7 Amazing, 8–9 Extreme, từ 10 Epic. Nhóm 3–4 chỉ hiện số đạn.`)}</p>`,'',demo('praise'))+
+    ent(nm('Match shapes','Hình match'),
+      `<p>${t(`What a group makes depends on its shape and size n. Straight = all cubes in one row or one column.`,`Nhóm sinh ra gì tùy vào hình và số khối n. Thẳng = mọi khối nằm trên 1 hàng hoặc 1 cột.`)}</p>`+
+      table(t('Match shapes','Hình match'),[t('Shape','Hình'),t('Result','Kết quả'),t('Ammo or hits','Đạn hoặc số phát trúng')],[
+        [t('Line of 3','Hàng 3'),t('Cannon of its color','Pháo cùng màu'),t('3 ammo (2n − 3)','3 đạn (2n − 3)')],
+        [t('Straight 4','Thẳng 4'),nm('Piercing Bombs','Bom xuyên'),t('3 bombs × up to 3 ants each, any color','3 bom × tối đa 3 kiến mỗi bom, mọi màu')],
+        [t('T or L (5+ cubes, not straight)','Chữ T hoặc L (từ 5 khối, không thẳng)'),nm('Blast Bomb','Bom nổ'),t('1 bomb, 3×3 blast, any color','1 bom, nổ 3×3, mọi màu')],
+        [t('Straight 5 or more','Thẳng từ 5'),nm('Rainbow Cannon','Pháo cầu vồng'),t('n ammo (5 for a line of 5), any color','n đạn (hàng 5 = 5 đạn), mọi màu')]
+      ],'compact')+
+      `<p>${t(`Combo and Jelly Bottle bonuses are added to the ammo of a cannon or Rainbow Cannon.`,`Thưởng combo và Lọ thạch được cộng vào đạn của pháo hoặc Pháo cầu vồng.`)}</p>`+
+      `<p>${t(`Popup over the board: the special's name (Piercing Bombs ×3!, Blast Bomb!, Rainbow Cannon!) with the ammo or combo under it. A line of 3 shows only the ammo.`,`Popup trên bàn: tên hiệu ứng (Bom xuyên ×3!, Bom!, Pháo cầu vồng!), bên dưới là số đạn hoặc combo. Hàng 3 chỉ hiện số đạn.`)}</p>`)+
+    ent(nm('Piercing Bombs','Bom xuyên'),ul([
+      t(`Made by a straight match of 4. No cannon: 3 bombs fly from the match straight up to the ant grid.`,`Sinh ra từ match thẳng 4. Không sinh pháo: 3 quả bom bay thẳng từ chỗ match lên lưới kiến.`),
+      t(`Targets: the front ants in view of the 3 columns whose front ant is lowest. Ties: random. Fewer columns with ants: fewer bombs.`,`Mục tiêu: kiến đầu hàng trong khung nhìn của 3 cột có kiến đầu hàng thấp nhất. Bằng nhau: random. Ít cột có kiến hơn: ít bom hơn.`),
+      t(`Each bomb hits its target, then goes up the column and hits the next 2 living ants. 3 ants per bomb, any color.`,`Mỗi bom trúng mục tiêu, rồi đi ngược lên cột và trúng thêm 2 con kiến còn sống kế tiếp. 3 con mỗi bom, mọi màu.`),
+      t(`1 hit = 1 shot: it defeats a normal ant, takes 1 off an armor or 1 HP off the Queen Ant.`,`1 lần trúng = 1 phát: diệt kiến thường, trừ 1 giáp hoặc 1 HP của Kiến chúa.`)
+    ]))+
+    ent(nm('Blast Bomb','Bom nổ'),ul([
+      t(`Made by a T or L group (5 or more cubes, not straight). No cannon: 1 bomb flies from the match to the ant grid.`,`Sinh ra từ nhóm chữ T hoặc L (từ 5 khối, không thẳng). Không sinh pháo: 1 quả bom bay từ chỗ match lên lưới kiến.`),
+      t(`Target: a random living ant in view, in the lowest 3 rows that have ants. Front or not, any color.`,`Mục tiêu: 1 con kiến còn sống ngẫu nhiên trong khung nhìn, thuộc 3 hàng thấp nhất còn kiến. Đầu hàng hay không đều được, mọi màu.`),
+      t(`It blasts 3×3 around the target: the target and the 8 cells around it each take 1 hit, any color.`,`Nổ 3×3 quanh mục tiêu: mục tiêu và 8 ô xung quanh, mỗi con trúng 1 phát, mọi màu.`)
+    ]))+
+    ent(nm('Rainbow Cannon','Pháo cầu vồng'),ul([
+      t(`Made by a straight match of 5 or more. Ammo = n (5 for a line of 5), plus combo and bottle bonus.`,`Sinh ra từ match thẳng từ 5 khối. Đạn = n (hàng 5 = 5 đạn), cộng thêm combo và thưởng lọ.`),
+      t(`Goes to the leftmost free slot, like a cannon. Never merges with another cannon, and no cannon merges into it.`,`Vào slot trống bên trái nhất, như pháo thường. Không bao giờ gộp với pháo khác, và không pháo nào gộp vào nó.`),
+      t(`Slots full: it is lost. The match still clears.`,`Đủ slot: pháo bị mất. Match vẫn xóa khối.`),
+      t(`Fires at the front ants in view of any color, lowest first, then left to right. Each shot counts as the ant's color.`,`Bắn kiến đầu hàng trong khung nhìn của mọi màu, thấp nhất trước, rồi trái sang phải. Mỗi phát tính theo màu của con kiến.`),
+      t(`Leaves at 0 ammo, or when no ant is left.`,`Biến mất khi hết đạn, hoặc khi không còn con kiến nào.`)
+    ]))+
+    ent(t('Special rules','Luật chung của hiệu ứng đặc biệt'),ul([
+      t(`Thrown bombs ignore the front and color rules, and hit armor and the Queen Ant like a normal shot.`,`Bom ném bỏ qua luật đầu hàng và luật màu, trúng giáp và Kiến chúa như 1 phát thường.`),
+      t(`A Piercing Bombs or Blast Bomb match gets no ammo, so a bottle it breaks gives no +5 and combo adds nothing. ${inf}`,`Match ra Bom xuyên hoặc Bom nổ không có đạn, nên lọ bị vỡ không cho +5 và combo không cộng gì. ${inf}`),
+      t(`A special match still removes chocolate layers, breaks bottles and uses the key cube like any match.`,`Match đặc biệt vẫn phá lớp chocolate, làm vỡ lọ và dùng khối chìa khóa như mọi match khác.`),
+      t(`No ant left on the grid: the match makes nothing.`,`Lưới không còn kiến: match không sinh gì.`)
+    ]))+
     ent(nm('Cannon slots','Hàng slot pháo'),ul([
       t(`5 slots between the ant grid and the board. Empty at start.`,`5 slot giữa lưới kiến và bàn chơi. Đầu màn trống.`),
       t(`Each match puts a cannon of its color in the leftmost free slot.`,`Mỗi match đặt 1 pháo cùng màu vào slot trống bên trái nhất.`),
@@ -2130,21 +2164,21 @@ function view(l){
       t(`Only cannons of its color can hit it. Each shot takes 1 off the armor.`,`Chỉ pháo cùng màu mới bắn được. Mỗi phát trừ 1 giáp.`),
       t(`At 0 the armor breaks and the ant becomes a normal ant. 1 more shot defeats it. So armor 3 = 4 shots.`,`Về 0 thì giáp vỡ, kiến thành kiến thường. Thêm 1 phát là diệt. Vậy giáp 3 = 4 phát.`),
       t(`Target rules stay: front ants only, in view. A cannon keeps hitting it until it is defeated.`,`Luật target giữ nguyên: chỉ kiến đầu hàng, trong khung nhìn thấy. Pháo bắn tiếp tới khi diệt được.`),
-      t(`Hand and Bomb shots hit the armor the same way.`,`Đạn của Hand và Bomb trừ giáp như đạn thường.`)
+      t(`Hand and Bomb shots, Piercing Bombs and Blast Bombs hit the armor the same way.`,`Đạn của Hand và Bomb, Bom xuyên và Bom nổ trừ giáp như đạn thường.`)
     ]),unlock(17),demo('armored'))+
     ent(N.el6,ul([
       t(`Board. 1 tray takes 2×2 cells and holds 4 bottles, each a different color.`,`Trên bàn. 1 khay chiếm 2×2 ô, chứa 4 lọ, mỗi lọ 1 màu khác nhau.`),
       t(`Can't be swapped or matched. Cubes above don't fall through.`,`Không swap, không match được. Khối phía trên không rơi xuyên qua.`),
       t(`Blocks refill like chocolate: cells below it fill by cubes sliding in diagonally from the side.`,`Chặn refill như chocolate: ô bên dưới được lấp bằng khối trượt chéo từ bên cạnh.`),
       t(`A match next to the tray (up, down, left, right) breaks the bottle of the same color.`,`Match cạnh khay (trên, dưới, trái, phải) làm vỡ lọ cùng màu với match.`),
-      t(`That match gets +5 ammo: ammo = 2n − 3 + 5.`,`Match đó được +5 đạn: đạn = 2n − 3 + 5.`),
+      t(`That match gets +5 ammo on its cannon or Rainbow Cannon (line of 3: 3 + 5 = 8).`,`Pháo hoặc Pháo cầu vồng của match đó được +5 đạn (hàng 3: 3 + 5 = 8).`),
       t(`No bottle of that color left: no bonus. All 4 broken: the tray disappears and cubes fall into its cells.`,`Không còn lọ màu đó: không có thưởng. Vỡ hết 4 lọ: khay biến mất, khối rơi vào 4 ô đó.`)
     ]),unlock(22),demo('bottle'))+
     ent(N.el7,ul([
       t(`Ant grid. A big ant that takes 2×2 cells and marches down with the grid.`,`Trên lưới kiến. Kiến lớn chiếm 2×2 ô, đi xuống cùng lưới.`),
       t(`Rainbow armor: cannons of any color can hit her. 1 shot = 1 HP. HP: TBD.`,`Giáp cầu vồng: pháo màu nào cũng bắn được. 1 phát = 1 HP. HP: TBD.`),
       t(`Target rules stay: she must be the front ant in her 2 columns and in view. Her bottom row sets how low she is.`,`Luật target giữ nguyên: kiến chúa phải ở đầu hàng ở cả 2 cột và trong khung nhìn thấy. Hàng dưới của kiến chúa quyết định độ thấp.`),
-      t(`Hand and Bomb cannons can hit her too.`,`Pháo của Hand và Bomb cũng bắn được kiến chúa.`),
+      t(`Hand and Bomb cannons, the Rainbow Cannon, Piercing Bombs and Blast Bombs can hit her too.`,`Pháo của Hand và Bomb, Pháo cầu vồng, Bom xuyên và Bom nổ cũng trúng được kiến chúa.`),
       t(`At 0 HP she swells up and disappears, and her 4 cells empty. She touches the red line: lose.`,`Về 0 HP, kiến chúa mập lên rồi biến mất, 4 ô trống ra. Chạm vạch đỏ: thua.`)
     ]),unlock(27),demo('queen'));
 
@@ -2203,14 +2237,17 @@ function view(l){
       [t('Load the level','Tải màn chơi'),t('The game loads into level 1.','Trò chơi vào màn 1.'),dash,dash,dash],
       [t('Terms &amp; Conditions / Privacy Policy','Điều khoản / Chính sách quyền riêng tư'),
        t('The player taps to agree to the Terms &amp; Conditions / Privacy Policy.','Người chơi chạm đồng ý với Điều khoản / Chính sách quyền riêng tư.'),dash,dash,dash],
-      [t('First swap','Swap đầu tiên'),t('The player swaps the two shown cubes and makes a line of 3 blue cubes.','Người chơi đổi chỗ 2 khối được chỉ, tạo hàng 3 khối xanh.'),
-       t('The two cubes to swap. The tutorial hand plays the swap.','2 khối cần đổi chỗ. Bàn tay hướng dẫn diễn cách swap.'),popup('Swap to match 3!','Đổi chỗ để ghép 3!'),dash],
-      [t('Cannon and shooting','Sinh pháo và bắn'),t('A blue cannon appears in the first slot and fires at the ant grid. No input needed.','Pháo xanh xuất hiện ở slot đầu và bắn lên lưới kiến. Không cần thao tác.'),
-       t('The slot row and the new cannon with its ammo','Hàng slot và pháo mới kèm số đạn'),popup('Each match makes a cannon!','Mỗi match sinh 1 pháo!'),dash],
-      [t('Bigger group','Nhóm lớn hơn'),t('The player makes a group of 5 or 6 (Great or Amazing).','Người chơi ghép nhóm 5 hoặc 6 khối (Great hoặc Amazing).'),
-       t('The cubes of the group to finish','Các khối của nhóm cần hoàn thành'),popup('Bigger groups, more ammo!','Nhóm càng lớn, đạn càng nhiều!'),dash],
+      [t('Match 3','Match 3'),t('The player swaps the two shown cubes and makes a line of 3 in a bottom-row color. A cannon appears and fires.','Người chơi đổi chỗ 2 khối được chỉ, tạo hàng 3 cùng màu với 1 màu ở hàng dưới cùng. Pháo xuất hiện và bắn.'),
+       t('The two cubes to swap, the rest of the line, and the front ants of that color. The tutorial hand plays the swap.','2 khối cần đổi, phần còn lại của hàng, và kiến đầu hàng cùng màu. Bàn tay hướng dẫn diễn cách swap.'),popup('Match 3 cubes<br>to make a cannon.','Ghép 3 khối<br>để tạo pháo.'),dash],
+      [t('Straight 4','Thẳng 4'),t('The player makes a straight 4. Piercing Bombs fly to the ants.','Người chơi ghép thẳng 4. Bom xuyên bay lên lưới kiến.'),
+       t('The two cubes to swap and the rest of the line','2 khối cần đổi và phần còn lại của hàng'),popup('Match 4 in a line<br>to throw piercing bombs.','Ghép 4 khối thẳng hàng<br>để ném bom xuyên.'),dash],
+      [t('T shape','Chữ T'),t('The player makes a T of 5. A Blast Bomb flies to the ants.','Người chơi ghép chữ T 5 khối. Bom nổ bay lên lưới kiến.'),
+       t('The two cubes to swap and the rest of the T','2 khối cần đổi và phần còn lại của chữ T'),popup('Match a T shape<br>to throw a bomb.','Ghép hình chữ T<br>để ném bom.'),dash],
+      [t('Straight 5','Thẳng 5'),t('The player makes a straight 5. A Rainbow Cannon takes a slot and fires.','Người chơi ghép thẳng 5. Pháo cầu vồng vào slot và bắn.'),
+       t('The two cubes to swap and the rest of the line','2 khối cần đổi và phần còn lại của hàng'),popup('Match 5 in a line<br>to make a rainbow cannon.','Ghép 5 khối thẳng hàng<br>để tạo pháo cầu vồng.'),dash],
       [t('Level complete','Hoàn thành màn'),t('Every ant is destroyed.','Mọi con kiến đều bị phá.'),dash,dash,t('Yes','Có')]
-    ],'wide steps-tbl');
+    ],'wide steps-tbl')+
+    `<p class="note">${t(`Level 1 only. Before each step the game pauses and recolors the board so the shown swap makes exactly that shape, in a bottom-row color, and nothing else matches. Only that swap is accepted. The next step starts about 1 s after the board and the bombs settle. A Skip link under the text box ends the tutorial.`,`Chỉ ở màn 1. Trước mỗi bước, game dừng và tô lại màu bàn để nước swap được chỉ tạo đúng hình đó, cùng màu với 1 màu ở hàng dưới cùng, và không có match nào khác. Chỉ nhận đúng nước swap đó. Bước sau bắt đầu khoảng 1 giây sau khi bàn và bom đã dừng. Link Bỏ qua dưới hộp thoại kết thúc hướng dẫn.`)}</p>`;
 
   /* PER GAME: one row per element, in unlock order. Jelly Smash has none yet. */
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
@@ -2273,6 +2310,23 @@ function view(l){
       [t('Look','Hình ảnh'),t('An ant of its color, facing the red line. No armor and no number.','Kiến cùng màu, quay mặt về vạch đỏ. Không có giáp, không có số.')],
       [anim(1),t('Hit: the ant swells up, then disappears with a paint splash in its color.','Trúng đạn: kiến mập lên, rồi biến mất kèm vệt sơn cùng màu.')]
     ]),'',demo('pop'))+
+    ent(nm('Piercing Bombs','Bom xuyên'),params([
+      [t('Look','Hình ảnh'),t('A small dark ball with a yellow core.','Quả bóng tối nhỏ, lõi vàng.')],
+      [anim(1),t('Throw: 3 balls fly from the match up to 3 columns, one after another.','Ném: 3 quả bay lần lượt từ chỗ match lên 3 cột.')],
+      [anim(2),t('Hit: a white streak runs up the column through the ants it hits.','Trúng: vệt sáng trắng chạy ngược lên cột qua các con kiến bị trúng.')]
+    ]))+
+    ent(nm('Blast Bomb','Bom nổ'),params([
+      [t('Look','Hình ảnh'),t('A dark ball with a red core, a bit bigger than a Piercing Bomb.','Quả bóng tối lõi đỏ, to hơn Bom xuyên một chút.')],
+      [anim(1),t('Hit: a yellow ring blasts out over 3×3 cells, sparks fly and the screen shakes.','Trúng: vòng sáng vàng nổ ra phủ 3×3 ô, tia lửa văng và màn hình rung.')]
+    ]))+
+    ent(nm('Rainbow Cannon','Pháo cầu vồng'),params([
+      [t('Look','Hình ảnh'),t('A cannon with a rainbow barrel and a white rim.','Pháo có nòng cầu vồng, viền trắng.')],
+      [anim(1),t('Spawn: the cubes fly in as rainbow drops, a white ring and a flash of the match color.','Xuất hiện: khối bay vào thành giọt cầu vồng, vòng sáng trắng và lóe màu của match.')],
+      [anim(2),t('Shot: the drop changes color as it flies, then pops the ant in its own color.','Bắn: giọt đạn đổi màu khi bay, rồi làm nổ kiến bằng màu của con kiến.')]
+    ]))+
+    ent(nm('Combo popup','Popup combo'),params([
+      [anim(1),t('“Combo ×k” in yellow over the board from step 2 of a chain. It grows with each step. The ammo popup shows “(combo +k)”.','“Combo ×k” màu vàng trên bàn từ bước 2 của chuỗi, to dần theo mỗi bước. Popup đạn hiện “(combo +k)”.')]
+    ]))+
     ent(nm('Praise popup','Popup khen'),params([
       [anim(1),t('Great, Amazing, Extreme or Epic pops up over the board, with the ammo gained under it.','Great, Amazing, Extreme hoặc Epic bật lên trên bàn, bên dưới là số đạn nhận được.')]
     ]),'',demo('praise'))+
@@ -2321,7 +2375,9 @@ function view(l){
     ['Coin Reward','ui',t('The player earns coins','Người chơi nhận xu'),0],
     ['Booster Reward','ui',t('The player earns a booster','Người chơi nhận công cụ hỗ trợ'),0],
     ['Cube Slide','core',t('A cube lands in a cell','Một khối dừng vào ô'),1],
-    ['Match Clear','core',t('A group clears','Một nhóm được xóa'),2],
+    ['Match Clear','core',t('A group clears. The pitch goes up with each combo step','Một nhóm được xóa. Cao độ tăng theo mỗi bước combo'),2],
+    ['Special Match','core',t('A match makes Piercing Bombs, a Blast Bomb or a Rainbow Cannon','Match tạo Bom xuyên, Bom nổ hoặc Pháo cầu vồng'),2],
+    ['Bomb Blast','core',t('A Blast Bomb explodes 3×3','Bom nổ nổ 3×3'),2],
     ['Praise','core',t('Great, Amazing, Extreme or Epic shows','Hiện Great, Amazing, Extreme hoặc Epic'),2],
     ['Ammo Load','core',t('Cubes reach the cannon and its counter goes up','Khối bay tới pháo và số đạn tăng'),0],
     ['Cannon Shot','core',t('A cannon fires','Pháo bắn'),0],
@@ -2852,6 +2908,14 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 3, 2026','3/12/2026'),
+      ent(t('Special matches from the demo','Match đặc biệt theo demo'),ul([
+        t(`1.2: new Match shapes table. Line of 3 = cannon with 3 ammo. Straight 4 = Piercing Bombs, T/L = Blast Bomb, straight 5+ = Rainbow Cannon (was: every group made a cannon with 2n − 3 ammo).`,`Mục 1.2: thêm bảng Hình match. Hàng 3 = pháo 3 đạn. Thẳng 4 = Bom xuyên, chữ T/L = Bom nổ, thẳng từ 5 = Pháo cầu vồng (trước: nhóm nào cũng sinh pháo 2n − 3 đạn).`),
+        t(`1.2: combo adds ammo, +(k − 1) at step k of a chain. Refill share is set per level (RefillFrontShare).`,`Mục 1.2: combo cộng đạn, +(k − 1) ở bước k của chuỗi. Tỉ lệ refill đặt theo màn (RefillFrontShare).`),
+        t(`1.1, 1.4: overview, Jelly Bottle bonus, Armored Ant and Queen Ant updated for the specials.`,`Mục 1.1, 1.4: cập nhật tóm tắt, thưởng Lọ thạch, Kiến giáp và Kiến chúa theo hiệu ứng mới.`),
+        t(`2: FTUE on level 1 now has 4 guided steps: match 3, straight 4, T shape, straight 5. 3 and 4: looks of the bombs, Rainbow Cannon and combo popup, 2 new SFX.`,`Mục 2: FTUE màn 1 giờ có 4 bước: match 3, thẳng 4, chữ T, thẳng 5. Mục 3 và 4: hình ảnh bom, Pháo cầu vồng, popup combo và 2 SFX mới.`),
+        t(`Two rules are tagged "to verify": 2×3 groups count as T/L, and bomb matches lose the bottle and combo bonus.`,`2 luật gắn tag "cần kiểm chứng": nhóm 2×3 tính là chữ T/L, và match ra bom mất thưởng lọ và combo.`)
+      ])))+
     day(t('November 27, 2026','27/11/2026'),
       ent(t('Confirmed rules','Luật đã chốt'),ul([
         t(`Shuffle (1.5): with a Locked Slot, the key goes to a random cube of the new board. No slot counts down.`,`Shuffle (mục 1.5): khi có Slot khóa, chìa khóa chuyển sang 1 khối ngẫu nhiên của bàn mới. Không slot nào giảm.`),
