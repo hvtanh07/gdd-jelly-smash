@@ -1934,7 +1934,7 @@ function view(l){
     ent(nm('Matching','Ghép nhóm'),ul([
       t(`A match is 3 or more cubes of one color in a row or column.`,`Match là từ 3 khối cùng màu trên 1 hàng hoặc 1 cột.`),
       t(`Touching lines of one color (T, L) are one group. n = cubes in the group.`,`Các hàng cùng màu chạm nhau (T, L) là 1 nhóm. n = số khối trong nhóm.`),
-      t(`Two lines of one color that touch side by side (for example 2×3) are also one group. ${inf}`,`2 hàng cùng màu nằm sát nhau (ví dụ khối 2×3) cũng là 1 nhóm. ${inf}`),
+      t(`Two lines of one color that touch side by side (for example 2×3) are also one group. It is not straight, so it counts as T/L.`,`2 hàng cùng màu nằm sát nhau (ví dụ khối 2×3) cũng là 1 nhóm. Nhóm này không thẳng nên tính là chữ T/L.`),
       t(`Cascades match on their own. Each group is one match.`,`Combo dây chuyền tự match. Mỗi nhóm tính 1 match.`),
       t(`<b>Combo:</b> the swap is step 1 of the chain, each cascade is the next step. Every cannon made at step k gets +(k − 1) ammo. Thrown bombs get no combo bonus.`,`<b>Combo:</b> lượt swap là bước 1 của chuỗi, mỗi lần cascade là bước tiếp theo. Mọi pháo sinh ra ở bước k được thêm (k − 1) đạn. Bom ném không được cộng combo.`)
     ]))+
@@ -2000,6 +2000,9 @@ function view(l){
       t(`Only the Armored Ant (1.4) shows a number: the shots its armor takes before it breaks.`,`Chỉ Kiến giáp (mục 1.4) có số: số phát giáp chịu được trước khi vỡ.`),
       t(`Each ant has a color. Only cannons of that color can hit it.`,`Mỗi con kiến có 1 màu. Chỉ pháo cùng màu mới bắn được.`),
       t(`The whole grid marches down toward the red line, from the first swap. Speed: TBD.`,`Cả lưới bò xuống về phía vạch đỏ, từ lần swap đầu tiên. Tốc độ: TBD.`),
+      t(`<b>Speed zones:</b> the way from the top of the ant area down to the red line has 3 zones. The grid moves at the speed of the zone its lowest ant is in. The lower the zone, the slower.`,`<b>Vùng tốc độ:</b> quãng đường từ đỉnh khu vực kiến xuống vạch đỏ chia làm 3 đoạn. Lưới đi theo tốc độ của đoạn mà con kiến thấp nhất đang ở. Càng xuống thấp càng chậm.`),
+      t(`Zone 1 (top): 100% of the level speed, the fastest. Zone 2 (middle): medium, a cut from 100%. Zone 3 (next to the red line): much slower, a bigger cut. Zone sizes and the % of zones 2 and 3: TBD, set per level.`,`Đoạn 1 (trên cùng): 100% tốc độ của màn, nhanh nhất. Đoạn 2 (giữa): vừa phải, cắt bớt từ 100%. Đoạn 3 (sát vạch đỏ): chậm hẳn, cắt nhiều hơn. Độ dài mỗi đoạn và % của đoạn 2, 3: TBD, đặt theo màn.`),
+      t(`The speed-up below multiplies the speed of the current zone. ${inf}`,`Tăng tốc bên dưới nhân với tốc độ của đoạn hiện tại. ${inf}`),
       t(`<b>Speed-up:</b> under 8 ants in view, or under 4 rows in view: it moves faster until the view fills. Not near the red line (2 rows) or once the top row shows. Rate: TBD (demo ×5).`,`<b>Tăng tốc:</b> dưới 8 con kiến hoặc dưới 4 hàng trong khung: lưới đi nhanh hơn cho tới khi khung đầy. Không áp dụng khi cách vạch đỏ 2 hàng, hoặc khi hàng trên cùng đã hiện. Hệ số: TBD (demo ×5).`),
       t(`An ant touches the red line: lose (see 1.1).`,`Kiến chạm vạch đỏ: thua (xem 1.1).`)
 ]),'',demo('boost'));
@@ -2909,6 +2912,10 @@ function view(l){
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
     day(t('December 3, 2026','3/12/2026'),
+      ent(t('Ant grid speed zones','Vùng tốc độ lưới kiến'),ul([
+        t(`1.2: the ant area has 3 speed zones. Zone 1 (top) = 100% of the level speed, zone 2 slower, zone 3 (next to the red line) much slower. Zone sizes and %: TBD, set per level.`,`Mục 1.2: khu vực kiến có 3 đoạn tốc độ. Đoạn 1 (trên cùng) = 100% tốc độ màn, đoạn 2 chậm hơn, đoạn 3 (sát vạch đỏ) chậm hẳn. Độ dài và %: TBD, đặt theo màn.`),
+        t(`1.2: confirmed that two touching lines (2×3) are one group. "To verify" tag removed.`,`Mục 1.2: đã chốt 2 hàng nằm sát nhau (2×3) là 1 nhóm. Bỏ tag "cần kiểm chứng".`)
+      ]))+
       ent(t('Special matches from the demo','Match đặc biệt theo demo'),ul([
         t(`1.2: new Match shapes table. Line of 3 = cannon with 3 ammo. Straight 4 = Piercing Bombs, T/L = Blast Bomb, straight 5+ = Rainbow Cannon (was: every group made a cannon with 2n − 3 ammo).`,`Mục 1.2: thêm bảng Hình match. Hàng 3 = pháo 3 đạn. Thẳng 4 = Bom xuyên, chữ T/L = Bom nổ, thẳng từ 5 = Pháo cầu vồng (trước: nhóm nào cũng sinh pháo 2n − 3 đạn).`),
         t(`1.2: combo adds ammo, +(k − 1) at step k of a chain. Refill share is set per level (RefillFrontShare).`,`Mục 1.2: combo cộng đạn, +(k − 1) ở bước k của chuỗi. Tỉ lệ refill đặt theo màn (RefillFrontShare).`),
