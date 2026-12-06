@@ -508,7 +508,8 @@ const SECTIONS=[
     {id:'ftue-logic',n:'2.1',en:'FTUE logic',vi:'Cách FTUE hoạt động'},
     {id:'ftue-steps',n:'2.2',en:'FTUE steps',vi:'Các bước FTUE'},
     {id:'element-tutorial',n:'2.3',en:'Element tutorial',vi:'Hướng dẫn yếu tố đặc biệt'},
-    {id:'booster-tutorial',n:'2.4',en:'Booster tutorial',vi:'Hướng dẫn công cụ hỗ trợ'}]},
+    {id:'booster-tutorial',n:'2.4',en:'Booster tutorial',vi:'Hướng dẫn công cụ hỗ trợ'},
+    {id:'win-screen-ftue',n:'2.5',en:'Win screen by level',vi:'Màn hình thắng theo màn'}]},
   {id:'object-set--animation',n:'3',c:3,en:'Object set & animation',vi:'Đối tượng & chuyển động',subs:[
     {id:'game-concept',n:'3.1',en:'Game concept',vi:'Ý tưởng game'},
     {id:'core-game-object-concept',n:'3.2',en:'Core game objects',vi:'Đối tượng chính'},
@@ -2064,7 +2065,7 @@ function view(l){
          </ul>`)+
       panel(t('Logic','Cách hoạt động'),
         kv([
-          [t('Shows','Hiện'),t(`Each time the Victory screen opens.`,`Mỗi lần màn hình chiến thắng mở.`)],
+          [t('Shows','Hiện'),t(`Each time the Victory screen opens, from level 6 (levels 1–5 have no Victory screen, see 2.5).`,`Mỗi lần màn hình chiến thắng mở, từ màn 6 (màn 1–5 không có màn hình chiến thắng, xem mục 2.5).`)],
           [t('Hidden','Ẩn'),t(`All elements unlocked: hide the module, re-center the UI.`,`Đã mở hết yếu tố: ẩn phần này, căn giữa lại giao diện.`)],
           [nm('Total','Tổng'),`<code>${t('next unlock level − previous unlock level','màn mở tiếp theo − màn mở trước đó')}</code>`],
           [nm('Current','Hiện tại'),`<code>${t('completed level − previous unlock level + 1','màn vừa xong − màn mở trước đó + 1')}</code>`]
@@ -2270,6 +2271,27 @@ function view(l){
       [N.bo1,popup('Fire all ammo from one cannon','Xả hết đạn của một pháo'),lvl('TBD'),lvl(3)],
       [N.bo2,popup('Shuffle the whole board','Xáo lại toàn bộ bàn chơi'),lvl('TBD'),lvl(3)],
       [N.bo3,popup('Call 3 cannons to defeat ants','Gọi 3 pháo diệt kiến'),lvl('TBD'),lvl(3)]
+    ]);
+
+  /* PER GAME: what the player sees after a win, by level range */
+  B['win-screen-ftue']=lead(t(`New players get a lighter win screen. It grows step by step over the first levels.`,
+      `Người chơi mới thấy màn hình thắng gọn hơn, thêm dần qua các màn đầu.`))+
+    table(t('Win screen by level','Màn hình thắng theo màn'),
+    [t('Levels','Màn'),t('What shows','Hiển thị'),t('Buttons','Nút'),t('Win coins','Coin thắng màn')],
+    [
+      [t('1–5','1–5'),t('No win screen. “Excellent!” text and confetti over the board, then the next level loads.','Không có màn hình thắng. Chỉ hiện chữ “Excellent!” và pháo giấy bắn ra trên bàn, rồi vào màn tiếp theo.'),dash,
+       t('Added in the background. No coin animation.','Cộng ẩn cho người chơi. Không có animation coin.')],
+      [t('6–10','6–10'),t('Win screen with the element unlock progress banner (1.3).','Màn hình thắng kèm banner tiến độ mở yếu tố tiếp theo (mục 1.3).'),
+       t('1 big Next Level button in the center.','1 nút Next Level to ở giữa.'),t('Normal (<code>level_win_coin</code>).','Như thường (<code>level_win_coin</code>).')],
+      [t('11 and up','Từ 11 trở đi'),t('Win screen with the element unlock progress banner (1.3).','Màn hình thắng kèm banner tiến độ mở yếu tố tiếp theo (mục 1.3).'),
+       t('2 buttons: Next Level and Bonus Level.','2 nút: Next Level và Bonus Level.'),
+       t('Next Level: ×1. Bonus Level: ×2.','Next Level: ×1. Bonus Level: ×2.')]
+    ],'compact')+
+    kv([
+      [t('Bonus Level','Bonus Level'),t(`Tap to get ×2 the win reward, then go to the next level. How the ×2 is paid for (ad or free): TBD.`,
+        `Nhấn để nhận ×2 phần thưởng thắng màn, rồi vào màn tiếp theo. Cách nhận ×2 (xem quảng cáo hay miễn phí): TBD.`)],
+      [t('After the last element','Sau yếu tố cuối'),t(`From the win after the last element unlocks (${N.el7}, level 27), the win screen no longer shows the unlock progress banner.`,
+        `Từ lần thắng sau khi mở yếu tố cuối cùng (${N.el7}, màn 27), màn hình thắng không còn banner tiến độ mở yếu tố nữa.`)]
     ]);
 
   /* PER GAME: every element and booster with its unlock level, sorted by level. Add rows when elements and boosters exist. */
@@ -2911,6 +2933,13 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 6, 2026','6/12/2026'),
+      ent(t('Win screen in the FTUE','Màn hình thắng trong FTUE'),ul([
+        t(`2.5 (new): levels 1–5 have no win screen, only “Excellent!” and confetti. Win coins are added in the background.`,`Mục 2.5 (mới): màn 1–5 không có màn hình thắng, chỉ hiện “Excellent!” và pháo giấy. Coin thắng màn được cộng ẩn.`),
+        t(`Levels 6–10: win screen with the unlock progress banner and 1 big Next Level button.`,`Màn 6–10: màn hình thắng có banner tiến độ mở yếu tố và 1 nút Next Level to ở giữa.`),
+        t(`Level 11 and up: Next Level and Bonus Level (×2 reward) buttons. How the ×2 is paid for: TBD.`,`Từ màn 11: 2 nút Next Level và Bonus Level (×2 phần thưởng). Cách nhận ×2: TBD.`),
+        t(`After the last element unlocks, the win screen drops the unlock progress banner. 1.3 updated to match.`,`Sau khi mở yếu tố cuối cùng, màn hình thắng bỏ banner tiến độ mở yếu tố. Mục 1.3 cập nhật theo.`)
+      ])))+
     day(t('December 3, 2026','3/12/2026'),
       ent(t('Ant grid speed zones','Vùng tốc độ lưới kiến'),ul([
         t(`1.2: the ant area has 3 speed zones. Zone 1 (top) = 100% of the level speed, zone 2 slower, zone 3 (next to the red line) much slower. Zone sizes and %: TBD, set per level.`,`Mục 1.2: khu vực kiến có 3 đoạn tốc độ. Đoạn 1 (trên cùng) = 100% tốc độ màn, đoạn 2 chậm hơn, đoạn 3 (sát vạch đỏ) chậm hẳn. Độ dài và %: TBD, đặt theo màn.`),
