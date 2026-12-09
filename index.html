@@ -2491,7 +2491,7 @@ function view(l){
       ['leaderboard_bot_updates_per_day',t('Score updates per bot per day (the last adds what is left)','Số lần cập nhật điểm mỗi bot mỗi ngày (lần cuối cộng phần còn lại)'),'6',t('times','lần')],
       ['leaderboard_bot_update_share',t('Random share of each update 1–5, × day total ÷ 6','Tỉ lệ ngẫu nhiên của mỗi lần 1–5, × tổng điểm ngày ÷ 6'),'0.5–1.5','×'],
       ['leaderboard_bot_hour_weights',t('Weight of each local hour 00–23 for update times','Trọng số từng giờ địa phương 00–23 để chọn mốc cập nhật'),'1, .5, .3, .3, .3, .5, 1, 2, 2.5, 2, 1.5, 1.5, 2.5, 2, 1.5, 1.5, 1.5, 2, 2.5, 3, 3.5, 3.5, 3, 2',t('list','danh sách')],
-      ['leaderboard_reward_coins',t('Coins for rank 1, 2, 3, 4–10, 11–20, 21–50','Xu cho hạng 1, 2, 3, 4–10, 11–20, 21–50'),'1500, 1000, 600, 300, 150, 50',coins],
+      ['leaderboard_reward_coins',t('Coins for rank 1, 2, 3, 4–10, 11–20 (rank 21 and below: no reward)','Xu cho hạng 1, 2, 3, 4–10, 11–20 (từ hạng 21 trở xuống: không có thưởng)'),'1500, 1000, 600, 300, 100',coins],
       ['leaderboard_reward_boosters',t('Boosters of each type (Shuffle, Hand, Bomb) for rank 1, 2, 3','Số booster mỗi loại (Shuffle, Hand, Bomb) cho hạng 1, 2, 3'),'5, 3, 1',t('each','mỗi loại')]
     ]);
 
@@ -2722,15 +2722,15 @@ function view(l){
           ['2','1,000',t('3 Shuffle + 3 Hand + 3 Bomb','3 Shuffle + 3 Hand + 3 Bomb')],
           ['3','600',t('1 Shuffle + 1 Hand + 1 Bomb','1 Shuffle + 1 Hand + 1 Bomb')],
           ['4–10','300',dash],
-          ['11–20','150',dash],
-          ['21–50','50',dash]
+          ['11–20','100',dash],
+          ['21–50',t('No reward','Không có thưởng'),dash]
         ],'compact')+
         ul([
           t(`When the 7-day timer reaches 0, the ranking is locked.`,`Khi timer 7 ngày về 0, bảng xếp hạng được chốt.`),
           t(`<b>Player in a level:</b> they finish the level and claim its reward as usual. Then the game takes them Home, shows the leaderboard reward screen and starts a new round.`,`<b>Người chơi đang trong màn:</b> chơi xong và nhận thưởng của màn như bình thường. Sau đó game đưa về màn hình chính, hiện màn hình nhận thưởng Bảng xếp hạng và bắt đầu vòng mới.`),
           t(`<b>Player not in the game:</b> the next time they open the game after the timer ends, the leaderboard reward screen shows, then a new round starts.`,`<b>Người chơi không trong game:</b> lần mở game tiếp theo sau khi hết giờ, màn hình nhận thưởng Bảng xếp hạng hiện ra, sau đó bắt đầu vòng mới.`),
           t(`A player with 0 points in the round gets no reward.`,`Người chơi có 0 điểm trong vòng thì không nhận thưởng.`),
-          t(`How the amounts were set: a level win gives 40 coins and one booster costs 300–500 coins (5). Ranks 21–50 get about 1 level win. Ranks 1–3 get every booster type: 5, 3 and 1 of each.`,`Cách đặt số: thắng 1 màn được 40 xu, 1 booster giá 300–500 xu (mục 5). Hạng 21–50 nhận khoảng bằng 1 màn thắng. Hạng 1–3 nhận đủ các loại booster: mỗi loại 5, 3 và 1 cái.`)
+          t(`How the amounts were set: a level win gives 40 coins and one booster costs 300–500 coins (5). Only the top 20 get a reward: ranks 11–20 get 100 coins, about 2–3 level wins; ranks 21–50 get nothing. Ranks 1–3 get every booster type: 5, 3 and 1 of each.`,`Cách đặt số: thắng 1 màn được 40 xu, 1 booster giá 300–500 xu (mục 5). Chỉ top 20 có thưởng: hạng 11–20 nhận 100 xu, khoảng 2–3 màn thắng; hạng 21–50 không có thưởng. Hạng 1–3 nhận đủ các loại booster: mỗi loại 5, 3 và 1 cái.`)
         ]))+
       panel(t('Screens','Màn hình'),ul([
         t(`<b>Home icon:</b> a podium with the round countdown, the current streak multiplier and a red badge. Tap to open the board.`,`<b>Biểu tượng ở màn hình chính:</b> bục xếp hạng kèm đồng hồ đếm ngược của vòng, hệ số streak hiện tại và chấm đỏ. Chạm để mở bảng.`),
@@ -2933,6 +2933,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 9, 2026','9/12/2026'),
+      ent(t('Leaderboard rewards: top 20 only','Thưởng Bảng xếp hạng: chỉ top 20'),ul([
+        t(`7.4: only ranks 1–20 get a reward. Ranks 21–50 get nothing (was 50 coins).`,`Mục 7.4: chỉ hạng 1–20 có thưởng. Hạng 21–50 không có thưởng (trước là 50 xu).`),
+        t(`Ranks 11–20: 100 coins (was 150). Ranks 1–10 unchanged. Remote config (5) updated.`,`Hạng 11–20: 100 xu (trước là 150). Hạng 1–10 giữ nguyên. Cập nhật cấu hình từ xa (mục 5).`)
+      ])))+
     day(t('December 6, 2026','6/12/2026'),
       ent(t('Win screen in the FTUE','Màn hình thắng trong FTUE'),ul([
         t(`2.5 (new): levels 1–5 have no win screen, only “Excellent!” and confetti. Win coins are added in the background.`,`Mục 2.5 (mới): màn 1–5 không có màn hình thắng, chỉ hiện “Excellent!” và pháo giấy. Coin thắng màn được cộng ẩn.`),
