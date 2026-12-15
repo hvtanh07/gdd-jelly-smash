@@ -1943,7 +1943,7 @@ function view(l){
       params([
         [t('Amount','Số lượng'),t(`1 new cube per cleared cell, dropped in from the top.`,`Mỗi ô vừa xóa có 1 khối mới, rơi từ trên xuống.`)],
         [t('Blocked cells','Ô bị chặn'),t(`A Chocolate Layer, a Jelly Bottle tray or a hole in the board (a missing cell with cells above it) blocks the column. No new cube falls through it. The empty cells under it fill from the side: a cube slides in diagonally from the upper-left or upper-right cell, then that column falls and refills. Repeats until nothing can move.`,`Lớp chocolate, khay Jelly Bottle hoặc lỗ trên bàn (ô trống có ô phía trên) chặn cột. Không khối mới nào rơi xuyên qua. Ô trống bên dưới được lấp từ bên cạnh: 1 khối trượt chéo vào từ ô trên-trái hoặc trên-phải, rồi cột đó rơi xuống và refill. Lặp lại tới khi không còn khối nào di chuyển được.`)],
-        [t('Colors','Màu'),t(`Weighted random: part by the bottom-row colors of the ant grid, part even. At least 4 colors on the board. The bottom-row share is set per level (<code>RefillFrontShare</code>, levels 1–15: 0.3–0.7).`,`Random có trọng số: một phần theo màu hàng dưới cùng của lưới kiến, phần còn lại chia đều. Bàn luôn có ít nhất 4 màu. Tỉ lệ theo hàng dưới cùng đặt theo màn (<code>RefillFrontShare</code>, màn 1–15: 0.3–0.7).`)],
+        [t('Colors','Màu'),t(`Weighted random: part by the bottom-row colors of the ant grid, part even. At least 4 colors on the board, except in a level with RefillFromView on (L10): there new cubes only get the colors of the ants in view, so the level can start with 2 colors and add more as new colors march into view. The bottom-row share is set per level (<code>RefillFrontShare</code>, levels 1–15: 0.3–0.7).`,`Random có trọng số: một phần theo màu hàng dưới cùng của lưới kiến, phần còn lại chia đều. Bàn luôn có ít nhất 4 màu, trừ màn bật RefillFromView (L10): khối mới chỉ lấy màu của kiến đang trong khung nhìn, nên màn có thể bắt đầu với 2 màu rồi thêm màu khi kiến màu mới bò vào khung nhìn. Tỉ lệ theo hàng dưới cùng đặt theo màn (<code>RefillFrontShare</code>, màn 1–15: 0.3–0.7).`)],
         [t('Help','Hỗ trợ'),t(`After each match, the game reads the bottom-row colors. New cubes are colored so each of those colors gets a swap that makes a line of 3. Never a free match.`,`Sau mỗi match, game đọc các màu ở hàng dưới cùng. Khối mới được tô màu để mỗi màu đó có 1 nước swap ra hàng 3. Không tự tạo match.`)],
         [t('Fallback','Dự phòng'),t(`At least one of those colors always has such a swap. If new cubes can't give it, a few board cubes change color with a glow.`,`Luôn có ít nhất 1 màu như vậy có nước swap. Nếu khối mới không đủ, vài khối trên bàn đổi màu và lóe sáng.`)]
       ]),'',demo('refill'))+
@@ -2933,6 +2933,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 15, 2026','15/12/2026'),
+      ent(t('Refill from ants in view (L10)','Refill theo kiến trong khung nhìn (L10)'),ul([
+        t(`1.2 Refill colors: new level option RefillFromView. When on, new cubes only get the colors of the ants in view, with no 4-color minimum.`,`Mục 1.2 Màu refill: thêm tùy chọn màn RefillFromView. Khi bật, khối mới chỉ lấy màu của kiến trong khung nhìn, không cần đủ 4 màu.`),
+        t(`Used by L10: it starts with blue + green only and adds red, then yellow, further back in the ant grid.`,`Dùng cho L10: màn bắt đầu chỉ có xanh dương + xanh lá, càng về sau lưới kiến càng thêm đỏ rồi vàng.`)
+      ])))+
     day(t('December 9, 2026','9/12/2026'),
       ent(t('Leaderboard rewards: top 20 only','Thưởng Bảng xếp hạng: chỉ top 20'),ul([
         t(`7.4: only ranks 1–20 get a reward. Ranks 21–50 get nothing (was 50 coins).`,`Mục 7.4: chỉ hạng 1–20 có thưởng. Hạng 21–50 không có thưởng (trước là 50 xu).`),
