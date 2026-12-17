@@ -2144,6 +2144,14 @@ function view(l){
 
   /* PER GAME: one ent per element: ent(N.key, ul([...rules]), unlock(level), demo('key')). */
   B['elements-mechanics']=
+    ent(N.el8,ul([
+      t(`Ant grid. An ant that wears armor of its color.`,`Trên lưới kiến. Con kiến mặc áo giáp cùng màu.`),
+      t(`The number on the armor is how many shots it takes before it breaks. Number per ant: set per level, TBD.`,`Số trên giáp là số phát giáp chịu được trước khi vỡ. Số mỗi con: đặt theo màn, TBD.`),
+      t(`Only cannons of its color can hit it. Each shot takes 1 off the armor.`,`Chỉ pháo cùng màu mới bắn được. Mỗi phát trừ 1 giáp.`),
+      t(`At 0 the armor breaks and the ant becomes a normal ant. 1 more shot defeats it. So armor 3 = 4 shots.`,`Về 0 thì giáp vỡ, kiến thành kiến thường. Thêm 1 phát là diệt. Vậy giáp 3 = 4 phát.`),
+      t(`Target rules stay: front ants only, in view. A cannon keeps hitting it until it is defeated.`,`Luật target giữ nguyên: chỉ kiến đầu hàng, trong khung nhìn thấy. Pháo bắn tiếp tới khi diệt được.`),
+      t(`Hand and Bomb shots, Piercing Bombs and Blast Bombs hit the armor the same way.`,`Đạn của Hand và Bomb, Bom xuyên và Bom nổ trừ giáp như đạn thường.`)
+    ]),unlock(7),demo('armored'))+
     ent(N.el1,ul([
       t(`Board. Covers one jelly cube and hides its color.`,`Trên bàn. Phủ 1 khối thạch và che màu của nó.`),
       t(`Up to 3 layers. The number on it shows the layers left. Layers per cell: set per level, TBD.`,`Tối đa 3 lớp. Số trên miếng chocolate là số lớp còn lại. Số lớp mỗi ô: đặt theo màn, TBD.`),
@@ -2152,7 +2160,7 @@ function view(l){
       t(`Last layer gone: the cell opens. The jelly under it becomes a normal cube.`,`Hết lớp cuối: ô được mở. Khối thạch bên dưới thành khối thường.`),
       t(`It stays in its cell; cubes above don't fall through it.`,`Đứng yên tại ô; khối phía trên không rơi xuyên qua.`),
       t(`Blocks refill: no new cube falls through it. Cells below it fill by cubes sliding in diagonally from the side (Refill, 1.2).`,`Chặn refill: không khối mới nào rơi xuyên qua. Ô bên dưới được lấp bằng khối trượt chéo từ bên cạnh (Refill, mục 1.2).`)
-    ]),unlock(7),demo('chocoL'))+
+    ]),unlock(12),demo('chocoL'))+
     ent(N.el3,ul([
       t(`Slot row. A locked slot shows a padlock and a number: the keys it still needs.`,`Trên hàng slot. Slot khóa có ổ khóa và 1 con số: số chìa khóa còn cần.`),
       t(`In a level with a locked slot, the board always has exactly 1 cube with a key. It is never under a Chocolate Layer or in a Jelly Bottle tray. The key falls with its cube.`,`Màn có slot khóa thì trên bàn luôn có đúng 1 khối mang chìa khóa. Khối này không bao giờ nằm dưới Lớp chocolate hay trong khay Lọ thạch. Chìa khóa rơi theo khối.`),
@@ -2161,15 +2169,8 @@ function view(l){
       t(`The key counts even when its cannon is lost (slots full).`,`Chìa vẫn được tính kể cả khi pháo của match đó bị mất (slot đầy).`),
       t(`At 0 the slot opens and works as a normal slot.`,`Về 0 thì slot mở, dùng như slot thường.`),
       t(`Keys needed per slot: set per slot per level.`,`Số chìa cần cho mỗi slot: đặt riêng cho từng slot trong từng màn.`)
-    ]),unlock(12),demo('lockSlot'))+
-    ent(N.el8,ul([
-      t(`Ant grid. An ant that wears armor of its color.`,`Trên lưới kiến. Con kiến mặc áo giáp cùng màu.`),
-      t(`The number on the armor is how many shots it takes before it breaks. Number per ant: set per level, TBD.`,`Số trên giáp là số phát giáp chịu được trước khi vỡ. Số mỗi con: đặt theo màn, TBD.`),
-      t(`Only cannons of its color can hit it. Each shot takes 1 off the armor.`,`Chỉ pháo cùng màu mới bắn được. Mỗi phát trừ 1 giáp.`),
-      t(`At 0 the armor breaks and the ant becomes a normal ant. 1 more shot defeats it. So armor 3 = 4 shots.`,`Về 0 thì giáp vỡ, kiến thành kiến thường. Thêm 1 phát là diệt. Vậy giáp 3 = 4 phát.`),
-      t(`Target rules stay: front ants only, in view. A cannon keeps hitting it until it is defeated.`,`Luật target giữ nguyên: chỉ kiến đầu hàng, trong khung nhìn thấy. Pháo bắn tiếp tới khi diệt được.`),
-      t(`Hand and Bomb shots, Piercing Bombs and Blast Bombs hit the armor the same way.`,`Đạn của Hand và Bomb, Bom xuyên và Bom nổ trừ giáp như đạn thường.`)
-    ]),unlock(17),demo('armored'))+
+    ]),unlock(17),demo('lockSlot'))+
+
     ent(N.el6,ul([
       t(`Board. 1 tray takes 2×2 cells and holds 4 bottles, each a different color.`,`Trên bàn. 1 khay chiếm 2×2 ô, chứa 4 lọ, mỗi lọ 1 màu khác nhau.`),
       t(`Can't be swapped or matched. Cubes above don't fall through.`,`Không swap, không match được. Khối phía trên không rơi xuyên qua.`),
@@ -2257,9 +2258,9 @@ function view(l){
   B['element-tutorial']=table(t('Element tutorial','Hướng dẫn yếu tố đặc biệt'),
     [t('Element','Yếu tố'),t('Popup text','Nội dung popup'),t('Unlocks at level','Mở ở màn')],
     [
-      [N.el1,popup('Match next to the chocolate<br>to break it.','Ghép cạnh chocolate<br>để phá vỡ.'),lvl(7)],
-      [N.el3,popup('Match the key cube<br>to open a slot.','Ghép khối có chìa khóa<br>để mở slot.'),lvl(12)],
-      [N.el8,popup('Break the armor first<br>to defeat the ant.','Phá giáp trước<br>để hạ kiến.'),lvl(17)],
+      [N.el8,popup('Break the armor first<br>to defeat the ant.','Phá giáp trước<br>để hạ kiến.'),lvl(7)],
+      [N.el1,popup('Match next to the chocolate<br>to break it.','Ghép cạnh chocolate<br>để phá vỡ.'),lvl(12)],
+      [N.el3,popup('Match the key cube<br>to open a slot.','Ghép khối có chìa khóa<br>để mở slot.'),lvl(17)],
       [N.el6,popup('Match next to a bottle<br>to break it.','Ghép cạnh lọ<br>để làm vỡ lọ.'),lvl(22)],
       [N.el7,popup('Use any cannon<br>to defeat the queen.','Dùng pháo bất kỳ<br>để hạ kiến chúa.'),lvl(27)],
     ]);
@@ -2934,6 +2935,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 17, 2026','17/12/2026'),
+      ent(t('New element order','Thứ tự element mới'),ul([
+        t(`1.4 and 2.3: Armored Ant now unlocks at level 7, Chocolate Layer at level 12, Locked Slot at level 17 (was Chocolate 7, Locked Slot 12, Armored Ant 17). Jelly Bottle 22 and Queen Ant 27 unchanged.`,`Mục 1.4 và 2.3: Kiến giáp giờ mở ở màn 7, Lớp chocolate ở màn 12, Slot khóa ở màn 17 (trước: Chocolate 7, Slot khóa 12, Kiến giáp 17). Lọ thạch 22 và Kiến chúa 27 giữ nguyên.`),
+        t(`Levels 7–17 in the level sheet were redone to match: no element appears before its unlock level.`,`Màn 7–17 trong sheet level đã làm lại cho khớp: không element nào xuất hiện trước màn mở của nó.`)
+      ])))+
     day(t('December 16, 2026','16/12/2026'),
       ent(t('Collection Event colors','Màu Collection Event'),ul([
         t(`7.3: milestones now use only jelly colors that are on the ant grids: purple replaced by orange in all 3 sets (5 milestones each). Counts, order and rewards unchanged.`,`Mục 7.3: các mốc giờ chỉ dùng màu thạch có trên lưới kiến: thay tím bằng cam ở cả 3 bộ (5 mốc mỗi bộ). Số thạch, thứ tự và phần thưởng giữ nguyên.`),
