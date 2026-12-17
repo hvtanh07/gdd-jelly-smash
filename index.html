@@ -2164,7 +2164,7 @@ function view(l){
     ent(N.el3,ul([
       t(`Slot row. A locked slot shows a padlock and a number: the keys it still needs.`,`Trên hàng slot. Slot khóa có ổ khóa và 1 con số: số chìa khóa còn cần.`),
       t(`In a level with a locked slot, the board always has exactly 1 cube with a key. It is never under a Chocolate Layer or in a Jelly Bottle tray. The key falls with its cube.`,`Màn có slot khóa thì trên bàn luôn có đúng 1 khối mang chìa khóa. Khối này không bao giờ nằm dưới Lớp chocolate hay trong khay Lọ thạch. Chìa khóa rơi theo khối.`),
-      t(`Match the key cube: the lowest locked slot gets −1. Lowest = fewest keys left; on a tie, the leftmost slot.`,`Match được khối có chìa: slot khóa thấp nhất −1. Thấp nhất = còn ít chìa nhất; nếu bằng nhau thì lấy slot bên trái.`),
+      t(`Clear the key cube, by a match or by a special's board clear: the lowest locked slot gets −1. Lowest = fewest keys left; on a tie, the leftmost slot.`,`Phá được khối có chìa (bằng match hoặc bằng vùng clear của match đặc biệt): slot khóa thấp nhất −1. Thấp nhất = còn ít chìa nhất; nếu bằng nhau thì lấy slot bên trái.`),
       t(`Then a new key appears on another random cube. This repeats until every slot is open. After that, no more keys.`,`Sau đó chìa mới xuất hiện ở 1 khối ngẫu nhiên khác. Lặp lại cho tới khi mọi slot đều mở. Sau đó không còn chìa nữa.`),
       t(`The key counts even when its cannon is lost (slots full).`,`Chìa vẫn được tính kể cả khi pháo của match đó bị mất (slot đầy).`),
       t(`At 0 the slot opens and works as a normal slot.`,`Về 0 thì slot mở, dùng như slot thường.`),
@@ -2936,6 +2936,10 @@ function view(l){
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
     day(t('December 17, 2026','17/12/2026'),
+      ent(t('Locked Slot key','Chìa khóa của Slot khóa'),ul([
+        t(`1.4: a key also counts when its cube is cleared by a special's board clear, not only by a match.`,`Mục 1.4: chìa cũng được tính khi khối chứa chìa bị phá bởi vùng clear của match đặc biệt, không chỉ bằng match.`),
+        t(`Level 24: the bottle tray moved to the bottom centre, so no cube pocket is cut off by chocolate and a key can always be reached.`,`Màn 24: khay lọ chuyển xuống giữa đáy, không còn ô kẹt giữa chocolate nên chìa luôn với tới được.`)
+      ]))+
       ent(t('New element order','Thứ tự element mới'),ul([
         t(`1.4 and 2.3: Armored Ant now unlocks at level 7, Chocolate Layer at level 12, Locked Slot at level 17 (was Chocolate 7, Locked Slot 12, Armored Ant 17). Jelly Bottle 22 and Queen Ant 27 unchanged.`,`Mục 1.4 và 2.3: Kiến giáp giờ mở ở màn 7, Lớp chocolate ở màn 12, Slot khóa ở màn 17 (trước: Chocolate 7, Slot khóa 12, Kiến giáp 17). Lọ thạch 22 và Kiến chúa 27 giữ nguyên.`),
         t(`Levels 7–17 in the level sheet were redone to match: no element appears before its unlock level.`,`Màn 7–17 trong sheet level đã làm lại cho khớp: không element nào xuất hiện trước màn mở của nó.`)
