@@ -2810,9 +2810,9 @@ function view(l){
           t(`Goal: everyone who plays during the event gets a few rewards; only players who keep a win streak finish all 20.`,`Mục tiêu: ai chơi trong thời gian sự kiện cũng nhận được vài phần quà; chỉ người giữ được chuỗi thắng mới về đích cả 20 mốc.`),
           t(`<b>Easy:</b> about 60% of Medium's jelly for about half its rewards. A safe first event and a way back for players who fell behind.`,`<b>Dễ:</b> khoảng 60% số thạch của Trung bình, phần thưởng khoảng một nửa. Sự kiện đầu an toàn, và đường quay lại cho người chơi bị tụt lại.`),
           t(`<b>Medium:</b> the base set.`,`<b>Trung bình:</b> bộ chuẩn.`),
-          t(`<b>Hard:</b> about 1.6× Medium's jelly for about 1.7× its rewards. The best reward per jelly, for players who finished half or more last time.`,`<b>Khó:</b> khoảng 1,6 lần số thạch của Trung bình, phần thưởng khoảng 1,7 lần. Giá trị trên mỗi thạch cao nhất, cho người chơi đã hoàn thành từ một nửa trở lên ở lần trước.`),
+          t(`<b>Hard:</b> about 1.6× Medium's jelly for about 1.6× its rewards. The best reward per jelly, for players who finished half or more last time.`,`<b>Khó:</b> khoảng 1,6 lần số thạch của Trung bình, phần thưởng khoảng 1,6 lần. Giá trị trên mỗi thạch cao nhất, cho người chơi đã hoàn thành từ một nửa trở lên ở lần trước.`),
           t(`Assumption: about 15 jelly of one color per won level at ×1 (1 color out of 4 on the board).`,`Giả định: khoảng 15 thạch của một màu mỗi màn thắng ở ×1 (1 trong 4 màu trên bàn).`)+' '+inf,
-          t(`4 phases of 5 milestones in every set. Every 5th milestone (★) is a peak reward, worth about as much as the 4 before it, so the player always sees a big goal close by.`,`Mỗi bộ có 4 giai đoạn, mỗi giai đoạn 5 mốc. Mỗi mốc thứ 5 (★) là phần thưởng đỉnh, giá trị gần bằng 4 mốc trước cộng lại, để người chơi luôn thấy một mục tiêu lớn ở gần.`),
+          t(`4 phases of 5 milestones in every set. Every 5th milestone (★) is a peak reward: boosters or unlimited lives, no coins, so the player always sees a big goal close by.`,`Mỗi bộ có 4 giai đoạn, mỗi giai đoạn 5 mốc. Mỗi mốc thứ 5 (★) là phần thưởng đỉnh: booster hoặc tim vô hạn, không có xu, để người chơi luôn thấy một mục tiêu lớn ở gần.`),
           t(`Coin values used: 1 win = 40 coins; Shuffle ≈ 300, Hand ≈ 400, Bomb ≈ 500 coins each (3 for 900 / 1,200 / 1,500 in the shop, see 5).`,`Giá trị quy đổi: 1 màn thắng = 40 xu; Shuffle ≈ 300, Hand ≈ 400, Bomb ≈ 500 xu mỗi cái (cửa hàng bán 3 cái giá 900 / 1.200 / 1.500, xem mục 5).`)
         ])+
         table(t('Collection Event phases','Các giai đoạn Collection Event'),[t('Phase','Giai đoạn'),t('Milestones','Mốc'),t('Total jelly: Easy / Medium / Hard','Tổng thạch: Dễ / Trung bình / Khó'),t('Intention','Ý đồ')],[
@@ -2822,9 +2822,9 @@ function view(l){
           [t('Chase','Về đích'),'16–20','675 / 1,150 / 1,820',t('Long goal for the top players. Peak: chest.','Mục tiêu dài cho người chơi giỏi. Đỉnh: rương.')]
         ],'compact')+
         table(t('Collection Event set totals','Tổng thưởng của từng bộ'),[t('Set','Bộ'),t('Jelly','Thạch'),t('Coins','Xu'),t('Boosters','Booster'),t('Unlimited lives','Tim vô hạn'),t('Value in coins','Giá trị quy ra xu')],[
-          [t('Easy','Dễ'),'675','2,480','5 Shuffle, 4 Hand, 3 Bomb',t('1 h 45 min','1 giờ 45 phút'),'≈ 7,100'],
-          [t('Medium','Trung bình'),'1,150','4,850','10 Shuffle, 8 Hand, 7 Bomb',t('3 h 30 min','3 giờ 30 phút'),'≈ 14,600'],
-          [t('Hard','Khó'),'1,820','9,100','16 Shuffle, 14 Hand, 10 Bomb',t('6 h','6 giờ'),'≈ 24,500']
+          [t('Easy','Dễ'),'675','980','5 Shuffle, 4 Hand, 3 Bomb',t('1 h 45 min','1 giờ 45 phút'),'≈ 5,600'],
+          [t('Medium','Trung bình'),'1,150','1,850','10 Shuffle, 8 Hand, 7 Bomb',t('3 h 30 min','3 giờ 30 phút'),'≈ 11,600'],
+          [t('Hard','Khó'),'1,820','3,200','16 Shuffle, 14 Hand, 10 Bomb',t('6 h','6 giờ'),'≈ 18,600']
         ],'compact'))+
       panel(t('Milestones & rewards','Các mốc & phần thưởng'),
         `<p>${t('Each set has its own milestones: its own color, jelly count and reward at every step. Pick a set to see its list.','Mỗi bộ có các mốc riêng: màu, số thạch và phần thưởng riêng ở từng mốc. Chọn một bộ để xem danh sách.')}</p>`+
@@ -2835,22 +2835,22 @@ function view(l){
           ['2',t('orange × 10','cam × 10'),'15',t(`1 Shuffle`,`1 Shuffle`)],
           ['3',t('yellow × 10','vàng × 10'),'25',t(`50 coins`,`50 xu`)],
           ['4',t('blue × 15','xanh dương × 15'),'40',t(`75 coins`,`75 xu`)],
-          ['5',t('purple × 20','tím × 20'),'60',t(`★ 15 min unlimited lives + 100 coins`,`★ 15 phút tim vô hạn + 100 xu`)],
+          ['5',t('purple × 20','tím × 20'),'60',t(`★ 15 min unlimited lives`,`★ 15 phút tim vô hạn`)],
           ['6',t('green × 20','xanh lá × 20'),'80',t(`75 coins`,`75 xu`)],
           ['7',t('orange × 25','cam × 25'),'105',t(`1 Hand`,`1 Hand`)],
           ['8',t('blue × 25','xanh dương × 25'),'130',t(`100 coins`,`100 xu`)],
           ['9',t('green × 30','xanh lá × 30'),'160',t(`1 Shuffle`,`1 Shuffle`)],
-          ['10',t('orange × 30','cam × 30'),'190',t(`★ 1 Bomb + 150 coins`,`★ 1 Bomb + 150 xu`)],
+          ['10',t('orange × 30','cam × 30'),'190',t(`★ 1 Bomb`,`★ 1 Bomb`)],
           ['11',t('yellow × 35','vàng × 35'),'225',t(`150 coins`,`150 xu`)],
           ['12',t('green × 40','xanh lá × 40'),'265',t(`1 Shuffle`,`1 Shuffle`)],
           ['13',t('cyan × 40','xanh ngọc × 40'),'305',t(`30 min unlimited lives`,`30 phút tim vô hạn`)],
           ['14',t('red × 45','đỏ × 45'),'350',t(`1 Hand`,`1 Hand`)],
-          ['15',t('yellow × 45','vàng × 45'),'395',t(`★ 1 Bomb + 250 coins`,`★ 1 Bomb + 250 xu`)],
+          ['15',t('yellow × 45','vàng × 45'),'395',t(`★ 1 Bomb`,`★ 1 Bomb`)],
           ['16',t('pink × 50','hồng × 50'),'445',t(`200 coins`,`200 xu`)],
           ['17',t('red × 55','đỏ × 55'),'500',t(`1 Shuffle + 1 Hand`,`1 Shuffle + 1 Hand`)],
           ['18',t('cyan × 55','xanh ngọc × 55'),'555',t(`1 h unlimited lives`,`1 giờ tim vô hạn`)],
           ['19',t('pink × 60','hồng × 60'),'615',t(`300 coins`,`300 xu`)],
-          ['20',t('purple × 60','tím × 60'),'675',t(`★ Chest: 1,000 coins + 1 of each booster`,`★ Rương: 1.000 xu + mỗi loại booster 1 cái`)]
+          ['20',t('purple × 60','tím × 60'),'675',t(`★ Chest: 1 of each booster`,`★ Rương: mỗi loại booster 1 cái`)]
         ],'compact')+`</div>`+
         `<div data-ce-list="medium">`+
         table(t('Medium set milestones','Các mốc bộ Trung bình'),[t('Milestone','Mốc'),t('Medium: jelly needed','Trung bình: thạch cần'),t('Total','Cộng dồn'),t('Reward','Phần thưởng')],[
@@ -2858,22 +2858,22 @@ function view(l){
           ['2',t('yellow × 15','vàng × 15'),'25',t(`1 Shuffle`,`1 Shuffle`)],
           ['3',t('blue × 20','xanh dương × 20'),'45',t(`100 coins`,`100 xu`)],
           ['4',t('red × 25','đỏ × 25'),'70',t(`1 Hand`,`1 Hand`)],
-          ['5',t('pink × 30','hồng × 30'),'100',t(`★ 30 min unlimited lives + 200 coins`,`★ 30 phút tim vô hạn + 200 xu`)],
+          ['5',t('pink × 30','hồng × 30'),'100',t(`★ 30 min unlimited lives`,`★ 30 phút tim vô hạn`)],
           ['6',t('orange × 40','cam × 40'),'140',t(`150 coins`,`150 xu`)],
           ['7',t('purple × 45','tím × 45'),'185',t(`1 Shuffle`,`1 Shuffle`)],
           ['8',t('pink × 50','hồng × 50'),'235',t(`1 Bomb`,`1 Bomb`)],
           ['9',t('orange × 50','cam × 50'),'285',t(`250 coins`,`250 xu`)],
-          ['10',t('green × 55','xanh lá × 55'),'340',t(`★ 1 Shuffle + 1 Hand + 1 Bomb + 300 coins`,`★ 1 Shuffle + 1 Hand + 1 Bomb + 300 xu`)],
+          ['10',t('green × 55','xanh lá × 55'),'340',t(`★ 1 Shuffle + 1 Hand + 1 Bomb`,`★ 1 Shuffle + 1 Hand + 1 Bomb`)],
           ['11',t('blue × 65','xanh dương × 65'),'405',t(`300 coins`,`300 xu`)],
           ['12',t('purple × 70','tím × 70'),'475',t(`2 Shuffle`,`2 Shuffle`)],
           ['13',t('orange × 70','cam × 70'),'545',t(`1 h unlimited lives`,`1 giờ tim vô hạn`)],
           ['14',t('cyan × 75','xanh ngọc × 75'),'620',t(`2 Hand`,`2 Hand`)],
-          ['15',t('green × 80','xanh lá × 80'),'700',t(`★ 2 Bomb + 500 coins`,`★ 2 Bomb + 500 xu`)],
+          ['15',t('green × 80','xanh lá × 80'),'700',t(`★ 2 Bomb`,`★ 2 Bomb`)],
           ['16',t('red × 85','đỏ × 85'),'785',t(`400 coins`,`400 xu`)],
           ['17',t('cyan × 90','xanh ngọc × 90'),'875',t(`2 Shuffle + 1 Hand`,`2 Shuffle + 1 Hand`)],
           ['18',t('yellow × 90','vàng × 90'),'965',t(`2 h unlimited lives`,`2 giờ tim vô hạn`)],
           ['19',t('purple × 90','tím × 90'),'1,055',t(`600 coins`,`600 xu`)],
-          ['20',t('green × 95','xanh lá × 95'),'1,150',t(`★ Grand chest: 2,000 coins + 3 of each booster`,`★ Rương lớn: 2.000 xu + mỗi loại booster 3 cái`)]
+          ['20',t('green × 95','xanh lá × 95'),'1,150',t(`★ Grand chest: 3 of each booster`,`★ Rương lớn: mỗi loại booster 3 cái`)]
         ],'compact')+`</div>`+
         `<div data-ce-list="hard">`+
         table(t('Hard set milestones','Các mốc bộ Khó'),[t('Milestone','Mốc'),t('Hard: jelly needed','Khó: thạch cần'),t('Total','Cộng dồn'),t('Reward','Phần thưởng')],[
@@ -2881,22 +2881,22 @@ function view(l){
           ['2',t('blue × 25','xanh dương × 25'),'40',t(`1 Shuffle`,`1 Shuffle`)],
           ['3',t('pink × 30','hồng × 30'),'70',t(`1 Hand`,`1 Hand`)],
           ['4',t('cyan × 40','xanh ngọc × 40'),'110',t(`200 coins`,`200 xu`)],
-          ['5',t('orange × 50','cam × 50'),'160',t(`★ 1 h unlimited lives + 400 coins`,`★ 1 giờ tim vô hạn + 400 xu`)],
+          ['5',t('orange × 50','cam × 50'),'160',t(`★ 1 h unlimited lives`,`★ 1 giờ tim vô hạn`)],
           ['6',t('blue × 60','xanh dương × 60'),'220',t(`300 coins`,`300 xu`)],
           ['7',t('green × 70','xanh lá × 70'),'290',t(`2 Shuffle`,`2 Shuffle`)],
           ['8',t('red × 75','đỏ × 75'),'365',t(`1 Bomb`,`1 Bomb`)],
           ['9',t('pink × 80','hồng × 80'),'445',t(`400 coins`,`400 xu`)],
-          ['10',t('purple × 85','tím × 85'),'530',t(`★ 2 of each booster + 500 coins`,`★ mỗi loại booster 2 cái + 500 xu`)],
+          ['10',t('purple × 85','tím × 85'),'530',t(`★ 2 of each booster`,`★ mỗi loại booster 2 cái`)],
           ['11',t('cyan × 100','xanh ngọc × 100'),'630',t(`500 coins`,`500 xu`)],
           ['12',t('red × 105','đỏ × 105'),'735',t(`2 Hand`,`2 Hand`)],
           ['13',t('yellow × 110','vàng × 110'),'845',t(`2 h unlimited lives`,`2 giờ tim vô hạn`)],
           ['14',t('green × 115','xanh lá × 115'),'960',t(`2 Bomb`,`2 Bomb`)],
-          ['15',t('pink × 120','hồng × 120'),'1,080',t(`★ 3 Shuffle + 2 Hand + 1,000 coins`,`★ 3 Shuffle + 2 Hand + 1.000 xu`)],
+          ['15',t('pink × 120','hồng × 120'),'1,080',t(`★ 3 Shuffle + 2 Hand`,`★ 3 Shuffle + 2 Hand`)],
           ['16',t('orange × 140','cam × 140'),'1,220',t(`700 coins`,`700 xu`)],
           ['17',t('green × 145','xanh lá × 145'),'1,365',t(`3 Shuffle + 2 Hand`,`3 Shuffle + 2 Hand`)],
           ['18',t('purple × 150','tím × 150'),'1,515',t(`3 h unlimited lives`,`3 giờ tim vô hạn`)],
           ['19',t('blue × 150','xanh dương × 150'),'1,665',t(`1,000 coins`,`1.000 xu`)],
-          ['20',t('yellow × 155','vàng × 155'),'1,820',t(`★ Grand chest: 4,000 coins + 5 of each booster`,`★ Rương lớn: 4.000 xu + mỗi loại booster 5 cái`)]
+          ['20',t('yellow × 155','vàng × 155'),'1,820',t(`★ Grand chest: 5 of each booster`,`★ Rương lớn: mỗi loại booster 5 cái`)]
         ],'compact')+`</div>`+
         ul([
           t(`Each set has its own color order. Each of the 8 colors appears 2 or 3 times per set, never within 2 milestones of itself. At the same milestone number, the 3 sets always ask for different colors.`,`Mỗi bộ có thứ tự màu riêng. Mỗi màu trong 8 màu xuất hiện 2 hoặc 3 lần trong một bộ, cách nhau ít nhất 2 mốc. Ở cùng một số mốc, 3 bộ luôn yêu cầu màu khác nhau.`),
@@ -2935,6 +2935,11 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('December 31, 2026','31/12/2026'),
+      ent(t('Collection Event rewards','Phần thưởng Collection Event'),ul([
+        t(`7.3: coins removed from every milestone that gave coins plus another reward (milestones 5, 10, 15 and 20 of all 3 sets, chests included). The boosters and unlimited lives there are unchanged.`,`Mục 7.3: bỏ xu ở mọi mốc có xu kèm phần thưởng khác (mốc 5, 10, 15 và 20 của cả 3 bộ, gồm cả rương). Booster và tim vô hạn ở các mốc đó giữ nguyên.`),
+        t(`Milestones that give only coins are unchanged. Total coins: Easy 2,480 → 980, Medium 4,850 → 1,850, Hard 9,100 → 3,200.`,`Các mốc chỉ có xu giữ nguyên. Tổng xu: Dễ 2.480 → 980, Trung bình 4.850 → 1.850, Khó 9.100 → 3.200.`)
+      ])))+
     day(t('December 18, 2026','18/12/2026'),
       ent(t('8 jelly colors','8 màu thạch'),ul([
         t(`Level sheet: levels 5–40 now use all 8 colors. Purple first shows at level 5, pink at level 9, cyan at level 13. Only colors were swapped; layouts and the number of colors per level are unchanged.`,`Sheet level: màn 5–40 giờ dùng đủ 8 màu. Tím xuất hiện từ màn 5, hồng từ màn 9, xanh ngọc từ màn 13. Chỉ thay màu; layout và số màu mỗi màn giữ nguyên.`),
